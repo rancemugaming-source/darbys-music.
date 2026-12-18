@@ -1,0 +1,169 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root,
+  [data-skin="obsidian"] {
+    --bg-canvas: #0b0d10;
+    --bg-surface: #13161c;
+    --bg-elevated: #1b2029;
+    --bg-subtle: rgba(255, 255, 255, 0.04);
+    --border-hairline: rgba(255, 255, 255, 0.08);
+    --text-primary: #f3f5f7;
+    --text-secondary: #98a2b3;
+    --text-muted: #667085;
+    --skin-accent: #10b981;
+    --skin-accent-fg: #052e1e;
+    --skin-track: #262d38;
+  }
+
+  [data-skin="tube"] {
+    --bg-canvas: #120e0b;
+    --bg-surface: #1b1511;
+    --bg-elevated: #251d17;
+    --bg-subtle: rgba(255, 232, 200, 0.045);
+    --border-hairline: rgba(255, 224, 185, 0.1);
+    --text-primary: #f7efe6;
+    --text-secondary: #b8a695;
+    --text-muted: #827161;
+    --skin-accent: #f59e0b;
+    --skin-accent-fg: #1f1302;
+    --skin-track: #33281f;
+  }
+
+  [data-skin="nordic"] {
+    --bg-canvas: #091017;
+    --bg-surface: #101923;
+    --bg-elevated: #172330;
+    --bg-subtle: rgba(200, 228, 255, 0.045);
+    --border-hairline: rgba(186, 220, 255, 0.09);
+    --text-primary: #eff5fb;
+    --text-secondary: #94a9be;
+    --text-muted: #60758a;
+    --skin-accent: #38bdf8;
+    --skin-accent-fg: #042130;
+    --skin-track: #213142;
+  }
+
+  [data-skin="paper"] {
+    --bg-canvas: #f4f3ef;
+    --bg-surface: #ffffff;
+    --bg-elevated: #eae8e1;
+    --bg-subtle: rgba(20, 20, 20, 0.04);
+    --border-hairline: rgba(20, 20, 20, 0.1);
+    --text-primary: #141518;
+    --text-secondary: #525866;
+    --text-muted: #767d8c;
+    --skin-accent: #059669;
+    --skin-accent-fg: #ffffff;
+    --skin-track: #d6d3cb;
+  }
+
+  [data-skin="walkman"] {
+    --bg-canvas: #15171c;
+    --bg-surface: #1e2128;
+    --bg-elevated: #272b34;
+    --bg-subtle: rgba(255, 255, 255, 0.05);
+    --border-hairline: rgba(255, 255, 255, 0.1);
+    --text-primary: #f4f4f5;
+    --text-secondary: #a1a1aa;
+    --text-muted: #71717a;
+    --skin-accent: #fb923c;
+    --skin-accent-fg: #261002;
+    --skin-track: #343946;
+  }
+
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: contain;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  .font-mono-num {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom range inputs for tactile audio faders */
+input[type='range'].sonara-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].sonara-slider::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 9999px;
+  background: var(--skin-track);
+}
+
+input[type='range'].sonara-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--skin-accent);
+  border: 2px solid var(--bg-surface);
+  margin-top: -5.5px;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type='range'].sonara-slider:active::-webkit-slider-thumb {
+  transform: scale(1.18);
+}
+
+input[type='range'].sonara-slider::-moz-range-track {
+  height: 5px;
+  border-radius: 9999px;
+  background: var(--skin-track);
+}
+
+input[type='range'].sonara-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--skin-accent);
+  border: 2px solid var(--bg-surface);
+}
+
+@keyframes vinylSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.vinyl-spinning {
+  animation: vinylSpin 14s linear infinite;
+}
+
+.vinyl-paused {
+  animation: vinylSpin 14s linear infinite;
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vinyl-spinning,
+  .vinyl-paused {
+    animation: none !important;
+  }
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
