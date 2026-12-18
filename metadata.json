@@ -1,0 +1,6 @@
+{
+  "name": "Sonara Offline Music Player",
+  "description": "Android-first offline music player PWA with 10-band graphic equalizer, Spotify track lookup, custom skins, and time-synced auto lyrics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
